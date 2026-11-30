@@ -4,6 +4,8 @@ An end-to-end data project that turns social media posts about crypto tokens int
 
 Author: Mobassira Nasin, Data Analyst Intern at MVP Studio, Hamilton, New Zealand
 
+Public GitHub repository: [https://github.com/Mobassira18/noodles-crypto-analytics](https://github.com/Mobassira18/noodles-crypto-analytics)
+
 Demo video: [Watch the demo video on Canva](https://www.canva.com/design/DAHcD4QxPW8/rT94hc4rt5BGzqj2D4j1YQ/view?utm_content=DAHcD4QxPW8&utm_campaign=designshare&utm_medium=link&utm_source=recording_view)
 
 ## What this project does
@@ -112,6 +114,17 @@ Four pages: Executive Dashboard, Time Series Analysis, Platform Analysis and Cur
 - In total there are 20,803 likes, 12,145 comments and 1,453 retweets. Only Twitter has retweets.
 - Daily engagement rises sharply in late 2025, when the Twitter data begins. The Twitter data covers about one month and the Reddit data almost five years, so the peak partly reflects data coverage.
 - These figures show social media attention only. They do not measure price.
+- The five leading tokens are all dollar-linked coins (stablecoins): Magic Internet Money, Dai, USDA, USDC and Tether USDt.
+- More posts do not mean a better score. EURAUSD has 206 posts but an average score of only 1.09, while USDAUSD has 238 posts and an average of 57.01.
+- A small number of posts can give a very high average. USDDUSD has an average score of 111.44, but only 34 posts, so it should be read with care.
+
+## Reflections
+
+- **Start with the data model.** Once the star schema was clear, the summary tables, the views and the Power BI measures were much easier to build.
+- **Check what the data covers.** The Twitter data covers about one month and the Reddit data almost five years. The sharp rise in late 2025 partly shows where the Twitter data begins, so the charts need this note.
+- **Keep secrets out of public code.** The database password now lives in a private `.env` file. Only a template, `.env.example`, is shared.
+- **Test the report, not only the measures.** A bookmark can hide charts on a page. The Executive Overview page must be saved in its "Overview" state, with all charts visible.
+- **Write down the limits.** Naming what is not done (no log files, no duplicate check, no Power BI Service publishing) makes the project honest and gives a clear list of next steps.
 
 ## Data quality checks
 
@@ -136,7 +149,8 @@ noodles-crypto-analytics/
 |   |-- user-guide.md
 |   |-- demo-presentation.pptx
 |   |-- final-checklist.md
-|-- powerbi/
+|   |-- linkedin-post.md
+|-- reports/
 |   |-- NoodlesCrypto_TopPerformers.pbix
 |   |-- NoodlesCrypto_ExecutiveDashboard.pbix
 |-- images/                          Screenshots used in this README
@@ -152,7 +166,7 @@ Requirements: Python 3, MySQL Server (running on `localhost`, port 3306), Jupyte
 3. Put the source JSON and CSV files where notebook 05 reads them (the file paths are in its first cells).
 4. Run notebook `05_data_warehouse_design.ipynb` from top to bottom. It creates the database `noodles_dw` and loads the star schema.
 5. Run notebook `06_powerbi_prep.ipynb` from top to bottom. It builds the summary tables and the four views.
-6. Open a `.pbix` file from the `powerbi` folder in Power BI Desktop, connect it to the `noodles_dw` database if asked, and click Refresh.
+6. Open a `.pbix` file from the `reports` folder in Power BI Desktop, connect it to the `noodles_dw` database if asked, and click Refresh.
 
 More detail is in the [technical runbook](docs/technical-runbook.md). For people who only want to read the reports, see the [user guide](docs/user-guide.md).
 
@@ -183,6 +197,7 @@ The database password is never written in the notebooks. It is read from a priva
 - [User guide](docs/user-guide.md)
 - [Demo presentation](docs/demo-presentation.pptx)
 - [Final checklist](docs/final-checklist.md)
+- [LinkedIn post draft](docs/linkedin-post.md)
 
 ## Author
 
